@@ -1,1 +1,1 @@
-`moveit_planners_sbpl` is a (catkin) package containing several plugin libraries extending the [moveit.ros.org](MoveIt!) framework to implement search-based planning algorithms for robotic systems.
+`moveit_planners_sbpl` is a (catkin) package containing several plugin libraries extending the [MoveIt!](moveit.ros.org) framework to implement search-based planning algorithms for robotic systems.

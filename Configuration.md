@@ -31,4 +31,4 @@ Once configurations are defined for each of the sub-components, it's time to bui
 * `search_config` - Name of the search configuration
 * `shortcut_config` - Name of the shortcutting configuration
 
-Once constructed, planning configurations may be selected via names of the format `__joint_group__[__config__name__]`
+Once constructed, planning configurations may be selected via names of the format `<joint_group>[<config_name>]`.

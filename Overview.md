@@ -2,7 +2,7 @@
 
 The package contains four plugin libraries (named according to the `name` attribute found in their corresponding pluginlib manifest xml descriptions):
 
-* sbpl_interface/SBPLPlanner
-* collision_detection/CollisionPluginSBPL
-* sbpl_interface/PlannerFamily
-* move_group_interface/Move Group Command Panel
+* `sbpl_interface/SBPLPlanner`
+* `collision_detection/CollisionPluginSBPL`
+* `sbpl_interface/PlannerFamily`
+* `move_group_interface/Move Group Command Panel`

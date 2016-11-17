@@ -12,4 +12,23 @@ For each dictionary within `graph_configs/<config_name>`, the key `graph` is a r
 
 For each dictionary within `heuristic_configs/<config_name>`, the key `heuristic` is a required parameter declaring the heuristic function to use. The value is one of the many heuristic functions defined in the `sbpl_manipulation` package.
 
-For each dictionary within `search_configs/<config_name>`, the key `search` is a required parameter declaring the actual search algorithm to use. The value is one of the many planning algorithms defined in the `sbpl_manipulation` package.
+For each dictionary within `search_configs/<config_name>`, the key `search` is a required parameter declaring the search algorithm to use. The value is one of the many planning algorithms defined in the `sbpl_manipulation` package.
+
+For each dictionary within `shortcut_configs/<config_name>`, the key `shortcutter` is a required parameter declaring the shortcutting algorithm to use. The value is one of the many shortcutting algorithms defined in the `sbpl_manipulation` package.
+
+At the time of this writing the following values are in use:
+
+* `graph`: "manip", "workspace"
+* `heuristic`: "bfs", "mfbfs", "joint_distance"
+* `search`: "arastar", "larastar", "mhastar"
+* `shortcutter`: "joint_space", "joint_position_velocity_space", "workspace"
+
+Once configurations are defined for each of the sub-components, it's time to build a particular configuration for a given joint group. `sbpl_planning.yaml` is expected to contain a top-level dictionary with the same name as the joint group for which the planning configurations are specified. Each of these dictionaries contains a key/value mapping for any joint-group-wise parameters. The required parameter `planner_configs` lists an array of available planner configurations. Each planner configuration in the list is a record containing the following five keys:
+
+* `name` - Name given by the user to select the planner configuration (via the req.planner_id field in `moveit_msgs/MotionPlanRequest`)
+* `graph_config` - Name of the graph configuration
+* `heuristic_config` - Name of the heuristic configuration
+* `search_config` - Name of the search configuration
+* `shortcut_config` - Name of the shortcutting configuration
+
+Once constructed, planning configurations may be selected via names of the format `__joint_group__[__config__name__]`

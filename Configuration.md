@@ -8,15 +8,15 @@ The sbpl planning plugin, similar to the ompl planning plugin, requires several 
 
 In general, a search-based planning algorithm is composed of three major components: the graph representation, the heuristic function, and the search algorithm. Additionally, the sbpl planner plugin provides several routines for shortcutting the resulting paths (a.k.a. path simplification, post-processing). The `sbpl_planning.yaml` file is expected to contain several top-level dictionaries defining configurations for each of these sub-components. The expected top-level keys are `graph_configs`, `heuristic_configs`, `search_configs`, `shortcut_configs`. The value associated with each key is a map from the name of the configuration (chosen by the user) to another key/value mapping defining the parameters required by a specific sub-component.
 
-For each dictionary within `graph_configs/<config_name>`, the key `graph` is a required parameter declaring the graph representation to use. The value is one of the many graph representations defined in the `sbpl_manipulation` package.
+For each dictionary `graph_configs/<config_name>`, the key `graph` is a required parameter declaring the graph representation to use. The value is one of the many graph representations defined in the `sbpl_manipulation` package.
 
-For each dictionary within `heuristic_configs/<config_name>`, the key `heuristic` is a required parameter declaring the heuristic function to use. The value is one of the many heuristic functions defined in the `sbpl_manipulation` package.
+For each dictionary `heuristic_configs/<config_name>`, the key `heuristic` is a required parameter declaring the heuristic function to use. The value is one of the many heuristic functions defined in the `sbpl_manipulation` package.
 
-For each dictionary within `search_configs/<config_name>`, the key `search` is a required parameter declaring the search algorithm to use. The value is one of the many planning algorithms defined in the `sbpl_manipulation` package.
+For each dictionary `search_configs/<config_name>`, the key `search` is a required parameter declaring the search algorithm to use. The value is one of the many planning algorithms defined in the `sbpl_manipulation` package.
 
-For each dictionary within `shortcut_configs/<config_name>`, the key `shortcutter` is a required parameter declaring the shortcutting algorithm to use. The value is one of the many shortcutting algorithms defined in the `sbpl_manipulation` package.
+For each dictionary `shortcut_configs/<config_name>`, the key `shortcutter` is a required parameter declaring the shortcutting algorithm to use. The value is one of the many shortcutting algorithms defined in the `sbpl_manipulation` package.
 
-At the time of this writing the following values are in use:
+At the time of this writing the following type-declaration values are in use:
 
 * `graph`: "manip", "workspace"
 * `heuristic`: "bfs", "mfbfs", "joint_distance"

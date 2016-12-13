@@ -23,6 +23,8 @@ At the time of this writing the following type-declaration values are in use:
 * `search`: "arastar", "larastar", "mhastar"
 * `shortcutter`: "joint_space", "joint_position_velocity_space", "workspace"
 
+TODO: Document the parameters expected by each sub-component type. For now, see examples in `pr2_sbpl_interface_config` package.
+
 Once configurations are defined for each of the sub-components, it's time to build a particular configuration for a given joint group. `sbpl_planning.yaml` is expected to contain possibly many top-level keys with the same name as the joint group for which planning configurations are specified. Each joint group key maps to another map of joint-group-wise parameters. The required key `planner_configs` maps to another map of (arbitrary) configuration name to planner configuration. Each planner configuration is a map containing the following five keys:
 
 * `graph_config` - Name of the graph configuration

@@ -31,3 +31,40 @@ Once configurations are defined for each of the sub-components, it's time to bui
 * `shortcut_config` - Name of the shortcutting configuration
 
 The name given to the planner configuration (the key mapping to the planner configuration map), is used to select the planner configuration (via the req.planner_id field in `moveit_msgs/MotionPlanRequest`). Once constructed, planning configurations may be selected via names of the format `<joint_group>[<config_name>]`.
+
+An example sbpl_planning.yaml for a hypothetical robot with two joint groups, 'right_arm' and 'left_arm', might look like the following:
+
+    search_configs:
+      ARAConfig:
+        search: arastar
+        <ara* parameters>
+    heuristic_configs:
+      BFSConfig:
+        heuristic: bfs
+        <3d bfs parameters>
+    graph_configs:
+      RightArmManipLatticeConfig:
+        graph: manip
+        <manip lattice parameters for right arm>
+      LeftArmManipLatticeConfig:
+        graph: manip
+        <manip lattice parameters for left arm>
+    shortcut_configs:
+      JointSpaceShortcutterConfig:
+        shortcut_path: true
+        shortcutter: joint_space
+        interpolate_path: true
+    right_arm:
+      planner_configs:
+        arastar_bfs_ml:
+          search_config: ARAConfig
+          heuristic_config: BFSConfig
+          graph_config: RightArmManipLatticeConfig
+          shortcut_config: JointSpaceShortcutterConfig
+    left_arm:
+      planner_configs:
+        arastar_bfs_ml:
+          search_config: ARAConfig
+          heuristic_config: BFSConfig
+          graph_config: LeftArmManipLatticeConfig
+          shortcut_config: JointSpaceShortcutterConfig

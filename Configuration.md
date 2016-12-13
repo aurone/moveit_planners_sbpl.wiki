@@ -23,12 +23,11 @@ At the time of this writing the following type-declaration values are in use:
 * `search`: "arastar", "larastar", "mhastar"
 * `shortcutter`: "joint_space", "joint_position_velocity_space", "workspace"
 
-Once configurations are defined for each of the sub-components, it's time to build a particular configuration for a given joint group. `sbpl_planning.yaml` is expected to contain possibly many top-level dictionaries with the same name as the joint group for which the planning configurations are specified. Each of these dictionaries contains a key/value mapping for any joint-group-wise parameters. The required parameter `planner_configs` lists an array of available planner configurations. Each planner configuration in the list is a record containing the following five keys:
+Once configurations are defined for each of the sub-components, it's time to build a particular configuration for a given joint group. `sbpl_planning.yaml` is expected to contain possibly many top-level keys with the same name as the joint group for which planning configurations are specified. Each joint group key maps to another map of joint-group-wise parameters. The required key `planner_configs` maps to another map of (arbitrary) configuration name to planner configuration. Each planner configuration is a map containing the following five keys:
 
-* `name` - Name given by the user to select the planner configuration (via the req.planner_id field in `moveit_msgs/MotionPlanRequest`)
 * `graph_config` - Name of the graph configuration
 * `heuristic_config` - Name of the heuristic configuration
 * `search_config` - Name of the search configuration
 * `shortcut_config` - Name of the shortcutting configuration
 
-Once constructed, planning configurations may be selected via names of the format `<joint_group>[<config_name>]`.
+The name given to the planner configuration (the key mapping to the planner configuration map), is used to select the planner configuration (via the req.planner_id field in `moveit_msgs/MotionPlanRequest`). Once constructed, planning configurations may be selected via names of the format `<joint_group>[<config_name>]`.

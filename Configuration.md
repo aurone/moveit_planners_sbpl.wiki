@@ -70,3 +70,5 @@ An example sbpl_planning.yaml for a hypothetical robot with two joint groups, 'r
           heuristic_config: BFSConfig
           graph_config: LeftArmManipLatticeConfig
           shortcut_config: JointSpaceShortcutterConfig
+
+This defines, for both arms, a planning configuration that uses the Manipulation Lattice graph representation, an obstacle-aware breadth-first-search-based heuristic, and searches using the ARA* search algorithm. To select this planner for the 'right_arm' group, pass 'right_arm[arastar_bfs_ml]' as the value of the `planner_id` field of a `moveit_msgs/MotionPlanRequest`.

@@ -8,7 +8,6 @@ moveit_planners_sbpl depends on some additional unreleased ROS packages. Clone t
 
 * https://github.com/aurone/leatherman.git
 * https://github.com/aurone/sbpl_manipulation.git
-* https://github.com/sbpl/sbpl_geometry_utils.git
 
 Once SBPL is installed and all the source dependencies are within your catkin workspace, you're ready to rebuild the workspace via `catkin_make`.
 
